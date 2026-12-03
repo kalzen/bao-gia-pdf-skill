@@ -1,36 +1,54 @@
 # Skill AI làm báo giá PDF chuyên nghiệp
 
-> **Mỗi ngày 1 Skill AI — Day 2.** Skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor và các AI agent khác. Bạn dán tin nhắn của khách hoặc gửi bảng giá, AI hỏi vài câu còn thiếu rồi xuất một báo giá PDF có logo, màu thương hiệu, bảng giá tự tính tiền, tổng bằng chữ, tiến độ thanh toán, điều khoản và ô ký.
+> **Mỗi ngày 1 Skill AI — Day 2.** Skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor và các AI agent khác. Chưa có logo, chưa có mẫu báo giá cũng được: AI phỏng vấn bạn từng bước, tạo logo tạm và ảnh minh họa, rồi xuất một báo giá PDF nhiều trang. Báo giá có nhiều dịch vụ, giai đoạn triển khai có biểu đồ tiến độ, bảng giá chi tiết tự tính, đợt thanh toán gắn với từng giai đoạn.
 
-![Báo giá mẫu: bìa, bảng giá, điều khoản](preview.jpg)
+![Báo giá mẫu thi công nội thất: bìa, dịch vụ, tiến độ, bảng giá](preview.jpg)
 
 ## Dùng để làm gì
 
-- Xưởng, đội thi công: biển hiệu, nội thất, cửa nhôm kính, điện nước, sửa chữa
-- Cửa hàng, nhà phân phối: báo giá sỉ, báo giá theo đơn đặt hàng
-- Agency, freelancer: thiết kế, website, quay chụp, chạy quảng cáo
-- Dịch vụ: tiệc, sự kiện, đào tạo, vệ sinh, vận chuyển
-- Bất kỳ ai đang gõ báo giá bằng Word/Excel rồi chỉnh tay mỗi lần
+- Thiết kế và thi công: nội thất, sửa nhà, cảnh quan, biển hiệu, điện nước
+- Sản xuất theo đơn: đồ gỗ, in ấn, đồng phục, quà tặng doanh nghiệp
+- Agency, freelancer: website, quay chụp, sự kiện, chạy quảng cáo, đào tạo
+- Dịch vụ trọn gói nhiều giai đoạn: lắp đặt hệ thống, tư vấn, triển khai phần mềm
+- Bất kỳ ai đang gõ báo giá bằng Word/Excel và chỉnh tay mỗi lần
 
 ## Báo giá tạo ra có gì
 
-- **Bìa theo thương hiệu:** logo, màu chủ đạo, tên gói, "Kính gửi" khách, số báo giá, ngày lập, hạn hiệu lực.
-- **Tổng quan và phạm vi công việc:** đoạn mở nhắc lại nhu cầu khách, các ô số nổi bật, thông tin hai bên, thẻ mô tả từng hạng mục và những gì đã gồm trong giá.
-- **Bảng giá tự tính:**
-  - Thành tiền, giảm giá theo dòng hoặc cả đơn, VAT, tổng và số tiền bằng chữ tiếng Việt.
-  - Hạng mục tặng kèm có gạch giá niêm yết.
-  - Hạng mục chưa có giá hiện ô [Chờ báo giá], không bao giờ tự điền số.
-- **Tiến độ thanh toán** theo từng đợt, quy trình và thời gian, điều khoản, thông tin chuyển khoản, ô ký hai bên.
-- **PDF an toàn cho điện thoại:** mỗi trang là ảnh nét kèm lớp chữ ẩn (vẫn chọn, chép, tìm được chữ) và liên kết gọi điện, email bấm được. Mở trong Zalo, Messenger, Gmail không bị vỡ bố cục. Cần bản in sắc nét thì xuất thêm bản vector.
+Bản mẫu thi công nội thất căn hộ 75 m² dài 8 trang A4:
+
+1. **Bìa ảnh lớn** theo màu thương hiệu: logo, tên gói, "Kính gửi" khách, số báo giá, ngày lập, hạn hiệu lực.
+2. **Hiểu nhu cầu:** ảnh hiện trạng, thông số dự án, điều khách cần, mục tiêu, các con số nổi bật, thông tin hai bên.
+3. **Dịch vụ đề xuất:** mục lục dịch vụ, mỗi dịch vụ một khối có ảnh, mô tả, phần đã gồm trong giá, phần bàn giao và chi phí.
+4. **Lộ trình triển khai:** biểu đồ tiến độ theo tuần, đánh dấu các đợt thanh toán; thẻ từng giai đoạn ghi rõ việc làm và kết quả.
+5. **Bảng giá chi tiết:**
+   - Nhóm theo dịch vụ, có tổng từng nhóm và cơ cấu chi phí.
+   - Tính chiết khấu, ưu đãi, VAT, tổng và số tiền bằng chữ tiếng Việt.
+   - Hạng mục tặng kèm, hạng mục tùy chọn (hiện nhưng không cộng), hạng mục chưa có giá (hiện [Chờ báo giá], không tự điền).
+6. **Xác nhận:** vì sao chọn bạn, điều khoản, thông tin chuyển khoản, ô ký hai bên.
+
+PDF mặc định "an toàn cho điện thoại": mở trong Zalo, Messenger, Gmail không vỡ bố cục, chữ vẫn chọn và tìm được, số điện thoại và email bấm được. Cần in sắc nét thì xuất thêm bản vector.
+
+## AI hỏi những gì
+
+Người dùng mới được phỏng vấn 5 vòng, mỗi vòng vài câu, câu nào có mặc định thì chỉ cần "ok":
+1. Bên bán: tên, lĩnh vực, mã số thuế, liên hệ, người ký, tài khoản, logo, màu thương hiệu, điểm mạnh. Lưu vào `seller.json`, lần sau bỏ qua.
+2. Khách hàng và nhu cầu: quy mô, hiện trạng, điều khách nhấn mạnh.
+3. Dịch vụ và hạng mục: phạm vi, quy cách, khối lượng, đơn giá, hạng mục tặng hoặc tùy chọn.
+4. Triển khai và thanh toán: các giai đoạn, thời gian, số đợt và tỉ lệ, VAT, ưu đãi.
+5. Điều khoản: hiệu lực, bảo hành, những gì chưa gồm, phát sinh.
+
+Lệnh `--check` liệt kê những gì còn thiếu cho một báo giá chuẩn để AI hỏi nốt.
+
+## Logo tạm và ảnh minh họa
+
+Chưa có logo hoặc ảnh, AI tạo bằng công cụ tạo ảnh của agent. Nếu agent không có công cụ này nhưng máy cài [Codex CLI](https://developers.openai.com/codex), skill có sẵn `scripts/gen_image.py`. Ảnh thật của bạn luôn được ưu tiên. Không tạo được ảnh thì bố cục tự thay bằng ô màu, báo giá vẫn đầy đủ.
 
 ## Cài đặt
 
 Cần có:
 - Một AI agent đọc được skill dạng `SKILL.md` và chạy được lệnh terminal: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot (agent mode), Cursor…
-- Python 3.9 trở lên
-- Google Chrome hoặc Microsoft Edge
-
-Tải skill vào thư mục skill mà agent của bạn đọc:
+- Python 3.9 trở lên, Google Chrome hoặc Microsoft Edge
+- Tùy chọn: Codex CLI (tạo logo tạm, ảnh minh họa khi agent không tự tạo được ảnh)
 
 | Agent | Thư mục cá nhân (dùng cho mọi dự án) |
 |---|---|
@@ -48,7 +66,7 @@ git clone https://github.com/kalzen/bao-gia-pdf-skill ~/.claude/skills/bao-gia-p
 # Windows (PowerShell): thay ~ bằng $env:USERPROFILE, ví dụ
 git clone https://github.com/kalzen/bao-gia-pdf-skill "$env:USERPROFILE\.agents\skills\bao-gia-pdf"
 
-# Thư viện làm PDF an toàn cho điện thoại (không cài vẫn ra PDF thường)
+# Làm PDF an toàn cho điện thoại, thu nhỏ ảnh, cắt viền logo
 pip install pymupdf pillow
 ```
 
@@ -62,34 +80,36 @@ Mở agent trong thư mục bạn muốn lưu báo giá rồi nhắn, ví dụ:
 
 ```
 Làm báo giá cho khách này: <dán tin nhắn của khách>
-Bảng giá của mình ở file bang-gia.xlsx
 ```
 
-Agent sẽ:
-1. Đọc tin nhắn, bảng giá, ghi chú bạn đưa.
-2. Hỏi một lượt những gì còn thiếu: giá hạng mục chưa có, VAT, cách thanh toán, ưu đãi. Lần đầu sẽ hỏi thêm thông tin công ty bạn và lưu vào `seller.json` để lần sau không hỏi lại.
-3. Viết file dữ liệu `bao-gia/<số>-<khách>.json`, dựng PDF và HTML.
-4. Đối chiếu tổng tiền, xem lại từng trang, rồi gửi bạn file kèm danh sách chỗ cần đọc lại.
+hoặc khi chưa có gì:
 
-Muốn thử ngay: `python scripts/build_quote.py --example ./out` dựng báo giá mẫu trong ảnh trên.
+```
+Mình làm thi công nội thất, chưa có mẫu báo giá. Làm giúp mình báo giá cho anh Minh, căn hộ 75 m².
+```
+
+Muốn xem thử ngay: `python scripts/build_quote.py --example ./out` dựng báo giá mẫu trong ảnh trên.
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 |---|---|
 | `SKILL.md` | Hướng dẫn chính agent đọc |
-| `references/intake.md` | Thông tin bắt buộc, thông tin có mặc định, mẫu câu hỏi |
-| `references/schema.md` | Cấu trúc file JSON và cách tính tiền |
-| `references/writing.md` | Cách viết tiêu đề, phạm vi, điều khoản cho từng ngành |
-| `scripts/build_quote.py` | Dựng HTML, in PDF bằng Chrome, làm phẳng cho điện thoại |
-| `assets/example.json` | Báo giá mẫu biển hiệu quán cà phê |
+| `references/intake.md` | Phỏng vấn 5 vòng cho người chưa có thông tin |
+| `references/visuals.md` | Logo tạm, ảnh minh họa, mẫu mô tả ảnh theo ngành, phối màu |
+| `references/schema.md` | Cấu trúc file JSON, thứ tự trang, cách tính tiền |
+| `references/writing.md` | Cách viết bìa, nhu cầu, dịch vụ, giai đoạn, điều khoản |
+| `scripts/build_quote.py` | Kiểm tra dữ liệu (`--check`), dựng HTML, in PDF, làm phẳng cho điện thoại |
+| `scripts/gen_image.py` | Tạo logo tạm và ảnh bằng Codex CLI |
+| `assets/example/` | Báo giá mẫu thi công nội thất kèm logo tạm và ảnh minh họa |
 
 ## Lưu ý
 
 - Skill **không tự bịa giá**. Giá, VAT, điều khoản thanh toán do bạn quyết định; AI chỉ trình bày và tính.
+- Phần "Vì sao chọn" và bảo hành chỉ ghi những gì bạn xác nhận.
+- Ảnh do AI tạo là ảnh minh họa; đừng giới thiệu như công trình thật.
 - Đọc lại báo giá trước khi gửi khách, nhất là thông tin pháp lý và tài khoản ngân hàng.
-- Phông chữ Be Vietnam Pro tải từ Google Fonts nên cần Internet khi dựng; mất mạng thì dùng phông có sẵn của máy.
-- Báo giá trong ảnh là **dữ liệu mẫu** (công ty, mã số thuế, tài khoản đều là giả).
+- Báo giá trong ảnh là **dữ liệu mẫu**: công ty, mã số thuế, tài khoản, khách hàng đều là giả, giá chỉ để minh họa, ảnh và logo do AI tạo.
 
 ## Series "Mỗi ngày 1 Skill AI"
 

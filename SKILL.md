@@ -1,56 +1,57 @@
 ---
 name: bao-gia-pdf
-description: Làm BÁO GIÁ chuyên nghiệp ra file PDF (kèm HTML) cho bất kỳ doanh nghiệp, cửa hàng, xưởng, agency, freelancer nào - từ tin nhắn khách, bảng giá Excel, ảnh chụp bảng giá hay vài dòng ghi chú. Bìa theo màu và logo thương hiệu, tổng quan, phạm vi công việc, bảng giá tự tính thành tiền, giảm giá, VAT, tổng bằng chữ tiếng Việt, tiến độ thanh toán, quy trình, điều khoản, thông tin chuyển khoản, ô ký. PDF "an toàn cho điện thoại" (xem đúng trong Zalo, Messenger, Gmail). Không bao giờ tự bịa giá. Dùng skill này mỗi khi người dùng nói "làm báo giá", "báo giá cho khách", "gửi báo giá cho anh/chị X", "lên báo giá PDF", "xuất báo giá", "báo giá thi công / sản phẩm / dịch vụ", "quote", "quotation", kể cả khi họ chỉ dán tin nhắn của khách hoặc gửi file bảng giá.
+description: Làm BÁO GIÁ chuyên nghiệp nhiều trang ra file PDF (kèm HTML) cho bất kỳ doanh nghiệp, cửa hàng, xưởng, đội thi công, agency, freelancer nào - kể cả người chưa có gì trong tay (chưa logo, chưa mẫu, chưa bảng giá gọn): skill tự phỏng vấn từng vòng để lấy đủ thông tin, tạo logo tạm và ảnh minh họa bằng AI (công cụ tạo ảnh của agent hoặc Codex CLI). Báo giá có bìa ảnh lớn theo màu thương hiệu, trang hiểu nhu cầu, nhiều dịch vụ có ảnh và phạm vi, giai đoạn triển khai có biểu đồ tiến độ, bảng giá chi tiết nhóm theo dịch vụ tự tính chiết khấu, VAT, tổng bằng chữ tiếng Việt, đợt thanh toán gắn giai đoạn, điều khoản, chuyển khoản, ô ký. PDF xem đúng trong Zalo, Messenger, Gmail. Không bao giờ tự bịa giá. Dùng skill này mỗi khi người dùng nói "làm báo giá", "báo giá cho khách", "gửi báo giá cho anh/chị X", "lên báo giá PDF", "xuất báo giá", "báo giá thi công / nội thất / sự kiện / dịch vụ / sản phẩm", "quote", "quotation", kể cả khi họ chỉ dán tin nhắn của khách hoặc gửi file bảng giá.
 ---
 
 # Báo giá PDF chuyên nghiệp
 
-Biến thông tin rời rạc (tin nhắn khách, bảng giá, ghi chú) thành một báo giá PDF có thương hiệu, tính tiền đúng, gửi khách được ngay.
-Dựng bằng `scripts/build_quote.py` (Python + Chrome/Edge chạy ngầm), dữ liệu là một file JSON.
+Từ vài dòng nhu cầu của khách ra một báo giá nhiều trang có hình ảnh, nhiều dịch vụ, giai đoạn triển khai và bảng giá tính đúng.
+Dữ liệu là một file JSON (`references/schema.md`); `scripts/build_quote.py` dựng HTML và in PDF bằng Chrome/Edge.
 
 ## Dùng với agent nào
 
 Skill theo chuẩn mở Agent Skills: chạy với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot (agent mode), Cursor và agent khác đọc được thư mục skill, chạy được lệnh trên máy.
-- **Hỏi người dùng**: agent có công cụ hỏi đáp (chọn phương án) thì dùng; không thì hỏi bằng tin nhắn thường, gom câu hỏi một lần.
-- **Xem lại PDF bằng mắt**: agent đọc được ảnh thì xuất trang PDF ra PNG rồi xem (bước 5). Agent không xem được ảnh thì gửi file cho người dùng và nhờ họ xem, nói rõ chưa tự kiểm tra hình.
-- **Đường dẫn**: `<skill>` là thư mục chứa file SKILL.md này (ví dụ `~/.agents/skills/bao-gia-pdf` hoặc `~/.claude/skills/bao-gia-pdf`).
+- **Hỏi người dùng**: có công cụ hỏi dạng chọn phương án thì dùng cho câu có lựa chọn; không thì hỏi bằng tin nhắn, đánh số câu.
+- **Tạo ảnh, logo tạm**: có công cụ tạo ảnh riêng thì dùng; không có thì `scripts/gen_image.py` (gọi Codex CLI); không có cả hai thì dùng ảnh người dùng gửi hoặc bỏ ảnh (bố cục tự thay bằng ô màu). Xem `references/visuals.md`.
+- **Xem lại bằng mắt**: agent đọc được ảnh thì xuất trang PDF ra PNG để xem (bước 7). Không đọc được thì nhờ người dùng xem và nói rõ chưa tự kiểm tra hình.
+- `<skill>` là thư mục chứa file SKILL.md này (ví dụ `~/.agents/skills/bao-gia-pdf` hoặc `~/.claude/skills/bao-gia-pdf`).
 
 ## Nguyên tắc không đổi
-1. **Không bịa giá, số lượng, thời gian, cam kết.** Thiếu giá thì để `"price": null` (PDF hiện [Chờ báo giá], tổng hiện [Chờ đủ giá]) và báo người dùng.
-2. **Số liệu của khách lấy đúng nguồn**: kích thước, số lượng, địa chỉ trong tin nhắn của khách. Chỗ nào agent suy ra thì nói rõ là suy ra.
-3. **Thông tin bên bán** (tên pháp lý, MST, địa chỉ, tài khoản ngân hàng) chỉ lấy từ người dùng hoặc file hồ sơ họ đưa. Không tra trên mạng rồi tự điền tài khoản ngân hàng.
-4. Không ghi lời hứa kết quả kiểu "tăng 50% doanh thu". Quà tặng, ưu đãi phải ghi rõ điều kiện.
+1. **Không bịa giá, khối lượng, thời gian, cam kết.** Thiếu giá thì `"price": null` (PDF hiện [Chờ báo giá]) và báo người dùng.
+2. **Thông tin pháp lý và tài khoản ngân hàng** chỉ lấy từ người dùng. Không tra mạng rồi tự điền.
+3. **Không viết điểm mạnh, bảo hành, chứng nhận người dùng chưa nói.** Phần "Vì sao chọn" chỉ dùng điều người dùng xác nhận.
+4. Ảnh AI là ảnh minh họa, không giới thiệu như công trình thật. Không dùng ảnh mạng không rõ bản quyền.
+5. Không hứa kết quả kiểu "tăng 50% doanh thu". Quà tặng, ưu đãi ghi rõ điều kiện.
 
 ## Quy trình
 
-1. **Gom thông tin có sẵn**: đọc mọi thứ người dùng đưa (tin nhắn khách dán vào, file Excel/CSV bảng giá, ảnh chụp bảng giá, báo giá cũ, ghi chú). Kiểm tra trong thư mục làm việc có `seller.json` (hồ sơ bên bán đã lưu lần trước) không.
-2. **Hỏi phần còn thiếu** theo `references/intake.md`. Hỏi một lần, chỉ những gì bắt buộc: tên khách, các hạng mục + đơn giá, VAT. Những thứ khác có mặc định hợp lý.
-   Lần đầu dùng: hỏi hồ sơ bên bán (tên pháp lý, thương hiệu, logo, MST, địa chỉ, điện thoại, email, website, người đại diện, tài khoản ngân hàng, màu thương hiệu) rồi **lưu `seller.json`** cạnh báo giá để lần sau không hỏi lại.
-3. **Viết file JSON** theo `references/schema.md` (mẫu đầy đủ: `assets/example.json`). Đặt tên `bao-gia/<so-bao-gia>-<ten-khach>.json` trong thư mục làm việc của người dùng.
-   - Phần chữ (tiêu đề, đoạn mở, phạm vi công việc, quy trình, điều khoản) agent viết theo ngành của người dùng, theo `references/writing.md`: ngắn, cụ thể, dùng đúng số liệu khách đưa.
-   - Số báo giá: nếu người dùng chưa có quy ước, dùng `BG-<năm>-<số thứ tự 3 chữ số>`, đếm tiếp từ các file trong thư mục `bao-gia/`.
-4. **Chạy**:
-   ```bash
-   python <skill>/scripts/build_quote.py bao-gia/<file>.json bao-gia/out
-   ```
-   Script kiểm tra dữ liệu (thiếu tên khách, đợt thanh toán không cộng đủ 100%…) và in tổng thanh toán. Lỗi thì sửa JSON rồi chạy lại.
-   Thiếu thư viện làm phẳng PDF thì cài: `pip install pymupdf pillow` (không cài vẫn ra PDF vector).
-5. **Tự kiểm tra**:
-   - Đối chiếu tổng tiền script in ra với phép tính tay: tổng các dòng, trừ giảm giá, cộng VAT.
-   - Xuất trang ra ảnh và xem: không chữ bị cắt, bảng giá không vỡ, ô ký nằm trọn một trang.
+1. **Gom thông tin có sẵn**: tin nhắn khách, bảng giá (Excel/CSV/ảnh), báo giá cũ, website, ghi chú. Tìm `seller.json` trong thư mục làm việc (hồ sơ bên bán đã lưu).
+2. **Phỏng vấn theo `references/intake.md`**: 5 vòng (bên bán → khách và nhu cầu → dịch vụ và hạng mục → triển khai và thanh toán → điều khoản). Bỏ qua câu đã có câu trả lời. Người dùng chưa có gì thì đi đủ 5 vòng; lần sau chỉ còn vòng 2-5. Lưu hồ sơ bên bán vào `seller.json` ngay sau vòng 1.
+3. **Hình ảnh** theo `references/visuals.md`: hỏi ảnh thật trước; người dùng đồng ý thì tạo logo tạm (nếu chưa có logo), ảnh bìa, ảnh hiện trạng (tùy chọn) và mỗi dịch vụ một ảnh. Tạo tuần tự, xem lại từng ảnh, ảnh lỗi thì tạo lại. Gửi logo tạm cho người dùng duyệt trước khi dùng.
+4. **Viết file JSON** `bao-gia/<so-bao-gia>-<ten-khach>.json` theo `references/schema.md`, phần chữ theo `references/writing.md`. Ảnh để ở `bao-gia/img/`.
+   - Số báo giá: theo quy ước người dùng, mặc định `<MÃ>-<năm>-<số thứ tự 3 chữ số>`, đếm tiếp các file trong `bao-gia/`.
+5. **Kiểm tra độ đủ**: `python <skill>/scripts/build_quote.py bao-gia/<file>.json --check`. Còn mục thiếu thì hỏi nốt người dùng (hoặc ghi vào danh sách cần xác nhận nếu họ chấp nhận để trống).
+6. **Dựng**: `python <skill>/scripts/build_quote.py bao-gia/<file>.json bao-gia/out`. Script báo lỗi dữ liệu (đợt thanh toán không đủ 100%, đợt gắn giai đoạn không tồn tại…) và in tổng từng dịch vụ, tạm tính, giảm, VAT, tổng.
+   Thiếu thư viện thì `pip install pymupdf pillow` (không cài vẫn ra PDF vector).
+7. **Tự kiểm tra**:
+   - Cộng tay tổng từng dịch vụ, tạm tính, giảm giá, VAT, tổng; so với số script in ra.
+   - Xuất trang ra ảnh và xem từng trang: ảnh đúng chỗ, chữ không bị cắt, bảng giá không vỡ, biểu đồ tiến độ đúng tuần, ô ký trọn một trang.
      ```bash
-     python -c "import fitz,sys; d=fitz.open(sys.argv[1]); [p.get_pixmap(dpi=80).save(f'{sys.argv[1]}-p{i+1}.png') for i,p in enumerate(d)]" bao-gia/out/<file>.pdf
+     python -c "import fitz,sys; d=fitz.open(sys.argv[1]); [p.get_pixmap(dpi=70).save(f'{sys.argv[1]}-p{i+1}.png') for i,p in enumerate(d)]" bao-gia/out/<file>.pdf
      ```
-6. **Giao file**: gửi đường dẫn PDF, tóm tắt tổng tiền và liệt kê những chỗ còn để trống hoặc agent đã giả định (giá chờ, VAT, điều kiện thanh toán). Nhắc người dùng đọc lại trước khi gửi khách.
+8. **Giao file**: đường dẫn PDF, tóm tắt tổng tiền theo dịch vụ, tiến độ, các đợt thanh toán, và danh sách chỗ đang dùng mặc định, ảnh minh họa AI, hoặc còn chờ. Nhắc đọc lại trước khi gửi khách.
 
 ## Sửa và làm lại
-- Khách xin bớt giá, thêm hạng mục: sửa JSON, tăng phiên bản trong số báo giá (`BG-2026-015-v2`) để không lẫn bản cũ, chạy lại.
-- Một khách nhiều phương án: mỗi phương án một file JSON và một số báo giá riêng.
-- Cần bản in sắc nét: thêm `--keep-vector` (giữ thêm bản vector). Gửi khách qua Zalo/Messenger vẫn dùng bản mặc định.
+- Khách xin bớt giá, thêm hạng mục: sửa JSON, thêm hậu tố phiên bản vào số báo giá (`-v2`), dựng lại.
+- Nhiều phương án (tiết kiệm / tiêu chuẩn / cao cấp): mỗi phương án một file JSON, một số báo giá.
+- Báo giá đơn giản (vài dòng hàng): bỏ `services`, `phases`, dùng `items`; báo giá còn 3 trang.
+- Bản in sắc nét: thêm `--keep-vector`. Gửi qua Zalo/Messenger dùng bản mặc định.
 
 ## Bẫy đã gặp
-- Phông Be Vietnam Pro tải từ Google Fonts nên cần Internet; mất mạng Chrome tự dùng Segoe UI/Arial (vẫn đủ dấu).
-- Không thấy Chrome: đặt biến môi trường `CHROME_PATH` tới file chạy Chrome/Edge/Chromium.
+- Codex báo model không hỗ trợ khi tạo ảnh: cấu hình Codex của máy đang ghim model khác; đặt `CODEX_IMAGE_MODEL`.
+- Phông Be Vietnam Pro tải từ Google Fonts (cần Internet); mất mạng thì dùng Segoe UI/Arial.
+- Không thấy Chrome: đặt `CHROME_PATH`.
 - In tiếng Việt từ Python trên Windows lỗi `cp1252`: đặt `PYTHONIOENCODING=utf-8`.
-- Hạng mục quá dài làm bảng giá sang trang: rút mô tả còn một dòng, chi tiết đưa vào `sections`.
-- Tiền ngoại tệ: đặt `quote.currency` (ví dụ "USD"); dòng "Bằng chữ" chỉ hiện với tiền đồng.
+- Tên hạng mục dài làm bảng xấu: tên ngắn, quy cách để vào `desc` một dòng.
+- Màu `theme.color` quá sáng làm chữ trắng khó đọc: dùng màu đậm, màu sáng để làm `accent`.
+- Tiền ngoại tệ: đặt `quote.currency`; dòng "Bằng chữ" chỉ hiện với tiền đồng.

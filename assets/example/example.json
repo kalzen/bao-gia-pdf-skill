@@ -1,0 +1,160 @@
+{
+  "watermark": "BẢN MẪU",
+  "theme": { "color": "#1f4e5f", "accent": "#c08a52", "font": "Be Vietnam Pro" },
+  "seller": {
+    "name": "Công ty TNHH Nội thất Nhà Mẫu",
+    "brand": "NHÀ MẪU",
+    "tagline": "Interior · Thiết kế & thi công",
+    "logo": "img/logo.png",
+    "tax_code": "0000000000",
+    "address": "Số 1 Đường Mẫu, Quận Mẫu, TP. Mẫu",
+    "phone": "0900 000 000",
+    "email": "baogia@example.com",
+    "website": "example.com",
+    "representative": "Nguyễn Văn A",
+    "representative_title": "Giám đốc",
+    "bank": { "name": "Ngân hàng Mẫu", "account": "0000 0000 0000", "holder": "CÔNG TY TNHH NỘI THẤT NHÀ MẪU", "memo": "NM-2026-042 Can ho Minh" }
+  },
+  "customer": {
+    "name": "Anh Lê Quang Minh",
+    "contact": "Anh Lê Quang Minh",
+    "phone": "0911 111 111",
+    "email": "minh@example.com",
+    "address": "Căn 12A08, Tòa Mẫu, TP. Mẫu"
+  },
+  "quote": {
+    "no": "NM-2026-042",
+    "date": "2026-12-03",
+    "valid_days": 20,
+    "kicker": "Báo giá thiết kế & thi công nội thất",
+    "title": "Căn hộ 2 phòng ngủ 75 m², phong cách hiện đại gỗ sồi",
+    "subtitle": "Trọn gói từ thiết kế 3D, đồ gỗ sản xuất tại xưởng, trần đèn, sơn, rèm đến lắp đặt và vệ sinh bàn giao trong 8 tuần.",
+    "cover_image": "img/cover.jpg",
+    "prepared_by": "Trần Thu Hà · Tư vấn thiết kế",
+    "currency": "đ"
+  },
+  "project": {
+    "name": "Căn hộ 12A08 · 2 phòng ngủ",
+    "image": "img/hientrang.jpg",
+    "image_caption": "Ảnh minh họa hiện trạng: căn hộ bàn giao thô, tường sơn trắng, sàn chưa hoàn thiện.",
+    "facts": { "Diện tích": "75 m² thông thủy", "Hiện trạng": "Bàn giao thô", "Thành viên": "2 vợ chồng, 1 bé 4 tuổi", "Mong muốn vào ở": "Trước Tết" },
+    "needs": [
+      "Phòng khách và bếp liền mạch, nhiều chỗ chứa đồ, ít đồ rời",
+      "Tủ bếp chống ẩm, dễ lau chùi, có đèn dưới tủ",
+      "Phòng ngủ bé an toàn, bo góc, đủ chỗ cho bàn học sau này",
+      "Ánh sáng ấm, có kịch bản đèn buổi tối"
+    ],
+    "goals": [
+      "Vào ở trước Tết, không phát sinh ngoài báo giá",
+      "Tổng chi phí trong khoảng anh chị đã chia sẻ"
+    ]
+  },
+  "intro": "Cảm ơn anh Minh đã dành thời gian cho buổi khảo sát. Dưới đây là phương án trọn gói cho căn 12A08: gỗ sồi ấm kết hợp trắng, tối đa chỗ chứa đồ, đèn hắt mềm cho buổi tối, chia thành 5 hạng mục và 6 giai đoạn để anh chị theo dõi tiến độ và thanh toán theo từng mốc.",
+  "highlights": [
+    { "value": "75 m²", "label": "Thiết kế và thi công trọn căn" },
+    { "value": "8 tuần", "label": "Từ ký hợp đồng đến bàn giao" },
+    { "value": "6 góc 3D", "label": "Phối cảnh để duyệt trước khi làm" },
+    { "value": "24 tháng", "label": "Bảo hành đồ gỗ" }
+  ],
+  "services": [
+    {
+      "code": "TK",
+      "name": "Thiết kế nội thất 3D",
+      "image": "img/s1.jpg",
+      "summary": "Bố trí mặt bằng theo thói quen sinh hoạt, phối cảnh 3D để anh chị duyệt từng góc, hồ sơ kỹ thuật làm căn cứ sản xuất.",
+      "includes": ["Khảo sát, đo đạc hiện trạng", "2 phương án mặt bằng bố trí", "Phối cảnh 3D 6 góc chính", "Chỉnh sửa tối đa 3 lần"],
+      "deliverables": ["Mặt bằng bố trí", "Ảnh 3D", "Bản vẽ kỹ thuật", "Bảng vật liệu"],
+      "items": [
+        { "name": "Thiết kế nội thất trọn căn", "desc": "Đơn giá theo m² thông thủy", "unit": "m²", "qty": 75, "price": 150000, "discount_percent": 50 }
+      ]
+    },
+    {
+      "code": "DG",
+      "name": "Đồ gỗ nội thất sản xuất tại xưởng",
+      "image": "img/s2.jpg",
+      "summary": "Gỗ công nghiệp lõi xanh chống ẩm, bề mặt Acrylic và Laminate vân sồi, phụ kiện giảm chấn, sản xuất theo kích thước thực tế.",
+      "includes": ["Tủ bếp trên, dưới và đảo nhỏ", "Tủ quần áo kịch trần 2 phòng ngủ", "Kệ tivi, tủ giày, giường", "Phụ kiện bản lề, ray giảm chấn"],
+      "deliverables": ["Đồ gỗ lắp hoàn thiện", "Phiếu bảo hành 24 tháng"],
+      "items": [
+        { "name": "Tủ bếp dưới", "desc": "Lõi xanh chống ẩm, cánh Acrylic trắng", "unit": "md", "qty": 3.4, "price": 4200000 },
+        { "name": "Tủ bếp trên kịch trần", "desc": "Cánh Acrylic trắng, có đèn LED dưới tủ", "unit": "md", "qty": 3.4, "price": 3600000 },
+        { "name": "Tủ quần áo kịch trần", "desc": "Laminate vân sồi, 2 phòng ngủ", "unit": "m²", "qty": 7.2, "price": 3300000 },
+        { "name": "Kệ tivi kèm tủ giày", "desc": "Treo tường, bo cạnh, ray giảm chấn", "unit": "Bộ", "qty": 1, "price": 9500000 },
+        { "name": "Giường ngủ 1,8 m có ngăn kéo", "desc": "Phòng ngủ master", "unit": "Cái", "qty": 1, "price": 8800000 },
+        { "name": "Giường tầng thấp cho bé", "desc": "Bo tròn góc, sơn gốc nước", "unit": "Cái", "qty": 1, "price": 7200000 }
+      ]
+    },
+    {
+      "code": "TĐ",
+      "name": "Trần thạch cao, sơn và chiếu sáng",
+      "image": "img/s3.jpg",
+      "summary": "Trần giật cấp phòng khách giấu đèn hắt, đèn âm trần ánh sáng ấm, sơn bả hoàn thiện toàn căn.",
+      "includes": ["Trần thạch cao khung xương mạ kẽm", "Sơn bả 2 lớp bả, 1 lót, 2 phủ", "Đèn LED âm trần và đèn hắt", "Đi dây điện chiếu sáng"],
+      "deliverables": ["Trần, tường hoàn thiện", "Sơ đồ điện chiếu sáng"],
+      "items": [
+        { "name": "Trần thạch cao giật cấp", "desc": "Phòng khách, bếp, 2 phòng ngủ", "unit": "m²", "qty": 58, "price": 185000 },
+        { "name": "Sơn bả hoàn thiện", "desc": "Tường và trần, sơn nội thất cao cấp", "unit": "m²", "qty": 230, "price": 58000 },
+        { "name": "Đèn LED âm trần 9W", "desc": "Ánh sáng 3000K, chống chói", "unit": "Cái", "qty": 32, "price": 195000 },
+        { "name": "LED dây hắt trần", "desc": "Kèm nguồn và máng nhôm", "unit": "m", "qty": 36, "price": 140000 }
+      ]
+    },
+    {
+      "code": "RM",
+      "name": "Rèm, giấy dán tường và decor",
+      "image": "img/s4.jpg",
+      "summary": "Rèm hai lớp cản sáng, giấy dán tường đầu giường, gói decor tùy chọn để căn hộ vào ở được ngay.",
+      "includes": ["Rèm vải 2 lớp ray trượt êm", "Giấy dán tường đầu giường", "Tư vấn phối màu decor"],
+      "deliverables": ["Rèm lắp hoàn thiện", "Giấy dán tường"],
+      "items": [
+        { "name": "Rèm vải 2 lớp cản sáng", "desc": "Vải linen và voan, ray nhôm", "unit": "m²", "qty": 22, "price": 420000 },
+        { "name": "Giấy dán tường vân vải", "desc": "Phòng ngủ master", "unit": "m²", "qty": 14, "price": 180000 },
+        { "name": "Gói decor tranh, thảm, cây", "desc": "Chọn theo phối cảnh 3D", "unit": "Gói", "qty": 1, "price": 12000000, "optional": true }
+      ]
+    },
+    {
+      "code": "LĐ",
+      "name": "Vận chuyển, lắp đặt và bàn giao",
+      "image": "img/s5.jpg",
+      "summary": "Vận chuyển nội thành, lắp đặt và căn chỉnh, che chắn công trình, vệ sinh công nghiệp trước khi bàn giao.",
+      "includes": ["Vận chuyển, nâng hạ vào căn hộ", "Lắp đặt, căn chỉnh cánh tủ", "Che chắn sàn và thang máy", "Vệ sinh công nghiệp"],
+      "deliverables": ["Biên bản nghiệm thu", "Hướng dẫn sử dụng, bảo quản"],
+      "items": [
+        { "name": "Vận chuyển và lắp đặt đồ gỗ", "desc": "Nội thành, trong giờ quy định của tòa nhà", "unit": "Gói", "qty": 1, "price": 4500000 },
+        { "name": "Vệ sinh công nghiệp", "desc": "Trước khi bàn giao", "unit": "m²", "qty": 75, "price": 25000 },
+        { "name": "Bảo vệ, che chắn công trình", "desc": "Theo quy định ban quản lý", "unit": "Gói", "qty": 1, "price": 0, "gift": true, "list_price": 1500000 }
+      ]
+    }
+  ],
+  "discount": { "percent": 3, "label": "Ưu đãi ký trong tháng 12 (3%)" },
+  "vat_percent": 8,
+  "price_note": "Giá minh họa cho bản mẫu. Thiết kế giảm 50% khi ký thi công trọn gói. Khối lượng đồ gỗ tính theo kích thước thực tế trên bản vẽ kỹ thuật đã duyệt. Gói decor là tùy chọn, chưa cộng vào tổng.",
+  "phase_unit": "Tuần",
+  "phases": [
+    { "id": "ks", "name": "Khảo sát và chốt phương án", "start": 1, "end": 1, "tasks": ["Đo đạc, chụp hiện trạng", "Trao đổi thói quen sinh hoạt", "Chốt mặt bằng bố trí"], "deliverables": ["Mặt bằng bố trí đã duyệt"] },
+    { "id": "tk", "name": "Thiết kế 3D và hồ sơ kỹ thuật", "start": 1, "end": 3, "tasks": ["Dựng phối cảnh 6 góc", "Chỉnh sửa tối đa 3 lần", "Bản vẽ sản xuất, bảng vật liệu"], "deliverables": ["Ảnh 3D", "Hồ sơ kỹ thuật"] },
+    { "id": "sx", "name": "Sản xuất đồ gỗ tại xưởng", "start": 3, "end": 6, "tasks": ["Cắt, dán cạnh, khoan CNC", "Kiểm tra chất lượng từng tấm", "Đóng gói, đánh mã"], "deliverables": ["Đồ gỗ sẵn sàng lắp"] },
+    { "id": "tc", "name": "Thi công trần, điện, sơn", "start": 4, "end": 6, "tasks": ["Đi dây điện chiếu sáng", "Dựng khung, bắn tấm trần", "Bả, sơn hoàn thiện"], "deliverables": ["Trần, tường hoàn thiện"] },
+    { "id": "ld", "name": "Lắp đặt đồ gỗ, rèm, giấy dán tường", "start": 7, "end": 7, "tasks": ["Lắp tủ bếp, tủ áo, giường", "Lắp đèn, rèm, giấy dán tường", "Căn chỉnh cánh, ray"], "deliverables": ["Căn hộ hoàn thiện"] },
+    { "id": "bg", "name": "Vệ sinh, nghiệm thu, bàn giao", "start": 8, "end": 8, "tasks": ["Vệ sinh công nghiệp", "Nghiệm thu cùng anh chị", "Hướng dẫn sử dụng, bảo hành"], "deliverables": ["Biên bản nghiệm thu", "Phiếu bảo hành"] }
+  ],
+  "phase_note": "Tiến độ tính từ ngày ký hợp đồng và thanh toán đợt 1, chưa tính thời gian anh chị cần để duyệt thiết kế và ngày nghỉ lễ.",
+  "payments": [
+    { "label": "Ký hợp đồng, bắt đầu khảo sát và thiết kế", "percent": 30, "phase": "ks" },
+    { "label": "Duyệt thiết kế 3D, trước khi sản xuất đồ gỗ", "percent": 50, "phase": "sx" },
+    { "label": "Nghiệm thu, bàn giao căn hộ", "percent": 20, "phase": "bg", "when": "end" }
+  ],
+  "why_us": [
+    { "title": "Duyệt 3D trước khi làm", "desc": "Anh chị thấy từng góc nhà trước khi xưởng cắt tấm gỗ đầu tiên." },
+    { "title": "Xưởng sản xuất riêng", "desc": "Chủ động vật liệu và tiến độ, không phụ thuộc bên thứ ba." },
+    { "title": "Báo giá theo hạng mục", "desc": "Mỗi dòng có đơn vị, khối lượng, không gộp chung khó kiểm tra." },
+    { "title": "Bảo hành 24 tháng", "desc": "Đồ gỗ và phụ kiện, có phiếu bảo hành kèm biên bản bàn giao." }
+  ],
+  "terms": [
+    "Báo giá có hiệu lực 20 ngày kể từ ngày lập.",
+    "Đơn giá đã gồm vật tư, nhân công, vận chuyển nội thành; chưa gồm thiết bị vệ sinh, điều hòa, đồ điện tử.",
+    "Khối lượng thực tế được đo lại trên bản vẽ kỹ thuật đã duyệt; chênh lệch được cộng hoặc trừ theo đơn giá trong báo giá này.",
+    "Hạng mục phát sinh ngoài báo giá được báo giá bổ sung và chỉ thực hiện khi anh chị đồng ý bằng văn bản.",
+    "Bảo hành đồ gỗ 24 tháng, đèn và nguồn LED 12 tháng; không bảo hành hư hỏng do sử dụng sai cách hoặc thiên tai.",
+    "Lịch thi công tuân theo quy định giờ làm việc của ban quản lý tòa nhà."
+  ]
+}
