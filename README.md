@@ -1,6 +1,6 @@
 # Skill AI làm báo giá PDF chuyên nghiệp
 
-> **Mỗi ngày 1 Skill AI — Day 2.** Skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor và các AI agent khác. Chưa có logo, chưa có mẫu báo giá cũng được: AI phỏng vấn bạn từng bước, tạo logo tạm và ảnh minh họa, rồi xuất một báo giá PDF nhiều trang. Báo giá có nhiều dịch vụ, giai đoạn triển khai có biểu đồ tiến độ, bảng giá chi tiết tự tính, đợt thanh toán gắn với từng giai đoạn.
+> **Mỗi ngày 1 Skill AI — Day 2.** Skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor và các AI agent khác. Chưa có mẫu báo giá cũng được: AI phỏng vấn bạn từng bước, dùng logo và màu của công ty bạn, rồi xuất một báo giá PDF nhiều trang. Báo giá có nhiều dịch vụ, giai đoạn triển khai có biểu đồ tiến độ, bảng giá chi tiết tự tính, đợt thanh toán gắn với từng giai đoạn.
 
 ![Báo giá mẫu thi công nội thất: bìa, dịch vụ, tiến độ, bảng giá](preview.jpg)
 
@@ -39,16 +39,16 @@ Người dùng mới được phỏng vấn 5 vòng, mỗi vòng vài câu, câu
 
 Lệnh `--check` liệt kê những gì còn thiếu cho một báo giá chuẩn để AI hỏi nốt.
 
-## Logo tạm và ảnh minh họa
+## Hình ảnh trong báo giá
 
-Chưa có logo hoặc ảnh, AI tạo bằng công cụ tạo ảnh của agent. Nếu agent không có công cụ này nhưng máy cài [Codex CLI](https://developers.openai.com/codex), skill có sẵn `scripts/gen_image.py`. Ảnh thật của bạn luôn được ưu tiên. Không tạo được ảnh thì bố cục tự thay bằng ô màu, báo giá vẫn đầy đủ.
+AI dùng logo và ảnh công trình, sản phẩm thật của bạn. Thiếu ảnh cho bìa hay từng dịch vụ thì AI tạo ảnh minh họa bằng công cụ tạo ảnh của agent (đơn vị mới chưa có logo cũng có thể nhờ AI làm logo tạm). Nếu agent không có công cụ này nhưng máy cài [Codex CLI](https://developers.openai.com/codex), skill có sẵn `scripts/gen_image.py`. Ảnh thật của bạn luôn được ưu tiên. Không tạo được ảnh thì bố cục tự thay bằng ô màu, báo giá vẫn đầy đủ.
 
 ## Cài đặt
 
 Cần có:
 - Một AI agent đọc được skill dạng `SKILL.md` và chạy được lệnh terminal: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot (agent mode), Cursor…
 - Python 3.9 trở lên, Google Chrome hoặc Microsoft Edge
-- Tùy chọn: Codex CLI (tạo logo tạm, ảnh minh họa khi agent không tự tạo được ảnh)
+- Tùy chọn: Codex CLI (tạo ảnh minh họa khi agent không tự tạo được ảnh)
 
 | Agent | Thư mục cá nhân (dùng cho mọi dự án) |
 |---|---|
@@ -96,12 +96,12 @@ Muốn xem thử ngay: `python scripts/build_quote.py --example ./out` dựng b�
 |---|---|
 | `SKILL.md` | Hướng dẫn chính agent đọc |
 | `references/intake.md` | Phỏng vấn 5 vòng cho người chưa có thông tin |
-| `references/visuals.md` | Logo tạm, ảnh minh họa, mẫu mô tả ảnh theo ngành, phối màu |
+| `references/visuals.md` | Ảnh minh họa, mẫu mô tả ảnh theo ngành, phối màu, logo tạm khi cần |
 | `references/schema.md` | Cấu trúc file JSON, thứ tự trang, cách tính tiền |
 | `references/writing.md` | Cách viết bìa, nhu cầu, dịch vụ, giai đoạn, điều khoản |
 | `scripts/build_quote.py` | Kiểm tra dữ liệu (`--check`), dựng HTML, in PDF, làm phẳng cho điện thoại |
-| `scripts/gen_image.py` | Tạo logo tạm và ảnh bằng Codex CLI |
-| `assets/example/` | Báo giá mẫu thi công nội thất kèm logo tạm và ảnh minh họa |
+| `scripts/gen_image.py` | Tạo ảnh minh họa bằng Codex CLI |
+| `assets/example/` | Báo giá mẫu thi công nội thất kèm logo và ảnh minh họa |
 
 ## Lưu ý
 
